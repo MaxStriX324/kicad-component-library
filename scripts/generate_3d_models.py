@@ -49,6 +49,15 @@ def pesd5v0s1ba():
     ]
     cq.exporters.export(cq.Compound.makeCompound([body, *leads]), str(OUT / "PESD5V0S1BA_115_SOD323.step"))
 
+def b0505s_1wr3():
+    """Approximate MORNSUN 1 W SIP4 module; dimensions from manufacturer mechanical drawing."""
+    body = cq.Workplane("XY").box(11.6, 6.0, 10.16, centered=(True,True,False)).translate((0,0,2.0)).val()
+    pins = []
+    for x in (-3.81,-1.27,1.27,3.81):
+        pins.append(cq.Workplane("XY").box(0.5, 0.3, 4.0, centered=(True,True,False)).translate((x,-2.1,-2.0)).val())
+    dot = cq.Workplane("XY").sphere(0.27).translate((-4.7,-2.1,12.16)).val()
+    cq.exporters.export(cq.Compound.makeCompound([body, *pins, dot]), str(OUT / "B0505S_1WR3_SIP4.step"))
+
 def update_footprint_models():
     pretty = ROOT / "MaxStriX324.pretty"
     ec = pretty / "EC3503_16P_THT.kicad_mod"
@@ -66,10 +75,11 @@ ec3503()
 ucc21750()
 amc1301()
 pesd5v0s1ba()
-for name in ("EC3503_16P_THT.step", "UCC21750_SOIC16W_P1.27mm.step", "AMC1301_DWV_SOIC8.step", "PESD5V0S1BA_115_SOD323.step"):
+b0505s_1wr3()
+for name in ("EC3503_16P_THT.step", "UCC21750_SOIC16W_P1.27mm.step", "AMC1301_DWV_SOIC8.step", "PESD5V0S1BA_115_SOD323.step", "B0505S_1WR3_SIP4.step"):
     path = OUT / name
     solids = cq.importers.importStep(str(path)).solids().vals()
-    expected = 3 if name == "PESD5V0S1BA_115_SOD323.step" else (9 if name == "AMC1301_DWV_SOIC8.step" else 17)
+    expected = 6 if name == "B0505S_1WR3_SIP4.step" else (3 if name == "PESD5V0S1BA_115_SOD323.step" else (9 if name == "AMC1301_DWV_SOIC8.step" else 17))
     assert len(solids) == expected, (name, len(solids), expected)
     print(f"Validated {path.name}: {len(solids)} solids, {path.stat().st_size} bytes")
 update_footprint_models()

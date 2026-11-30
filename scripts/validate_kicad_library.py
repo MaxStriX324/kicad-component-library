@@ -255,6 +255,30 @@ def main():
             raise ValueError(f"{name}: expected 12 internal holes")
         print(f"PASS {name}: 12 contacts with SMD/PTH pads")
 
+    # MORNSUN B0505S-1WR3 SIP4 datasheet mechanical page and pin-map.
+    b = symbol_block(content, "B0505S_1WR3")
+    b_pins = [(int(n), name) for name, n in re.findall(
+        r'\(name\s+"([^"]+)"[^\n]*\n\s*\(number\s+"(\d+)"', b)]
+    if dict(b_pins) != {1:"GND",2:"Vin",3:"0V",4:"+Vo"} or len(b_pins) != 4:
+        raise ValueError(f"B0505S-1WR3 manufacturer pinout mismatch: {b_pins}")
+    if "MaxStriX324:B0505S_1WR3_SIP4" not in b:
+        raise ValueError("B0505S-1WR3 symbol footprint binding lost")
+    bfp = PRETTY / "B0505S_1WR3_SIP4.kicad_mod"
+    btxt = bfp.read_text(encoding="utf-8")
+    balanced_sexpr(btxt, bfp)
+    bpads = [(int(n), float(x),float(y)) for n,x,y in re.findall(
+        r'\(pad\s+"(\d+)"\s+thru_hole\s+(?:circle|rect)\s+\(at\s+([-\d.]+)\s+([-\d.]+)\)', btxt)]
+    if bpads != [(1,-3.81,-2.1),(2,-1.27,-2.1),(3,1.27,-2.1),(4,3.81,-2.1)]:
+        raise ValueError(f"B0505S-1WR3 wrong pitch/location: {bpads}")
+    if btxt.count("(size 1.8 1.8) (drill 1.0)") != 4:
+        raise ValueError("B0505S-1WR3 missing four PTH 1 mm drill pads")
+    if "B0505S_1WR3_SIP4.wrl" not in btxt:
+        raise ValueError("B0505S-1WR3 missing 3D model link")
+    bm=ROOT / "MaxStriX324.3dshapes" / "B0505S_1WR3_SIP4.wrl"
+    if not bm.is_file() or not bm.read_text(encoding="utf-8").startswith("#VRML V2.0 utf8"):
+        raise ValueError("B0505S-1WR3 WRL model missing")
+    print("PASS B0505S-1WR3: 4 SIP pins, 2.54 mm pitch, THT drill, linked WRL")
+
     print("PASS: Static KiCad library format and pin/pad checks")
 
 if __name__ == "__main__":

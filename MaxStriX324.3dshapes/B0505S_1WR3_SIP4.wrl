@@ -1,0 +1,26 @@
+#VRML V2.0 utf8
+# Simplified original MORNSUN B0505S-1WR3 SIP4 geometry, NOT manufacturer CAD
+# Body 11.60 x 6.00 x 10.16 mm, row of four leads at 2.54 mm pitch.
+# KiCad uses 0.3937007874 model-unit scale to convert millimetres.
+Transform { scale 0.3937007874 0.3937007874 0.3937007874 children [
+  Transform { translation 0 0 7.08 children [
+    Shape { appearance Appearance { material Material { diffuseColor 0.10 0.10 0.11 } }
+      geometry Box { size 11.6 6.0 10.16 } }
+  ] }
+  Transform { translation -3.81 -2.1 0 children [ Shape {
+    appearance Appearance { material Material { diffuseColor 0.75 0.75 0.77 } }
+    geometry Box { size 0.5 0.3 4.0 } } ] }
+  Transform { translation -1.27 -2.1 0 children [ Shape {
+    appearance Appearance { material Material { diffuseColor 0.75 0.75 0.77 } }
+    geometry Box { size 0.5 0.3 4.0 } } ] }
+  Transform { translation 1.27 -2.1 0 children [ Shape {
+    appearance Appearance { material Material { diffuseColor 0.75 0.75 0.77 } }
+    geometry Box { size 0.5 0.3 4.0 } } ] }
+  Transform { translation 3.81 -2.1 0 children [ Shape {
+    appearance Appearance { material Material { diffuseColor 0.75 0.75 0.77 } }
+    geometry Box { size 0.5 0.3 4.0 } } ] }
+  Transform { translation -4.7 -2.1 12.18 children [
+    Shape { appearance Appearance { material Material { diffuseColor 0.75 0.75 0.75 } }
+      geometry Sphere { radius 0.27 } }
+  ] }
+] }
