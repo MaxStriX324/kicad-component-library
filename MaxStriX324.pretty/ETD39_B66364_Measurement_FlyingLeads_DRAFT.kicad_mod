@@ -40,5 +40,5 @@
   (pad "13" thru_hole circle (at -36 25) (size 2.5 2.5) (drill 1.4) (layers "*.Cu" "*.Mask"))
   (pad "14" thru_hole circle (at 36 19.92) (size 2.5 2.5) (drill 1.4) (layers "*.Cu" "*.Mask"))
   (pad "15" thru_hole circle (at 36 25) (size 2.5 2.5) (drill 1.4) (layers "*.Cu" "*.Mask"))
-  (model "${MAXSTRIX_KICAD_LIB}/MaxStriX324.3dshapes/ETD39_B66364_Measurement_FlyingLeads_DRAFT.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+  (model "${MAXSTRIX_KICAD_LIB}/MaxStriX324.3dshapes/ETD39_B66364_Measurement_FlyingLeads_DRAFT.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

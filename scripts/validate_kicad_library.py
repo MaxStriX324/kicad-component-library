@@ -292,7 +292,7 @@ def main():
     expected = [(1,-15.24,-17.78),(1,-15.24,-12.7),(2,-15.24,-7.62),(2,-15.24,-2.54),(3,-15.24,2.54),(4,-15.24,7.62),(5,15.24,-17.78),(5,15.24,-12.7),(6,15.24,-7.62),(6,15.24,-2.54),(7,15.24,2.54),(7,15.24,7.62),(8,-36,-25),(9,-36,-19.92),(10,36,-25),(11,36,-19.92),(12,-36,19.92),(13,-36,25),(14,36,19.92),(15,36,25)]
     if actual != expected or t.count("np_thru_hole") != 4:
         raise ValueError(f"Measurement flyback pad coordinates differ: {actual}")
-    if "ETD39_B66364_Measurement_FlyingLeads_DRAFT.wrl" not in t or not (ROOT / "MaxStriX324.3dshapes" / "ETD39_B66364_Measurement_FlyingLeads_DRAFT.wrl").is_file():
+    if "ETD39_B66364_Measurement_FlyingLeads_DRAFT.step" not in t or not (ROOT / "MaxStriX324.3dshapes" / "ETD39_B66364_Measurement_FlyingLeads_DRAFT.step").is_file():
         raise ValueError("Measurement flyback 3D model missing")
     print("PASS measurement flyback: 15 logical pins, repeated current pads, separate flying leads (DRAFT)")
 
