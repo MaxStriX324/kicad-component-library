@@ -83,3 +83,7 @@ for name in ("EC3503_16P_THT.step", "UCC21750_SOIC16W_P1.27mm.step", "AMC1301_DW
     assert len(solids) == expected, (name, len(solids), expected)
     print(f"Validated {path.name}: {len(solids)} solids, {path.stat().st_size} bytes")
 update_footprint_models()
+
+# Separate, colored mechanical model for the measurement transformer.
+from generate_etd39_measurement import build_model
+build_model(OUT / "ETD39_B66364_Measurement_FlyingLeads_DRAFT.step")
