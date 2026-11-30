@@ -296,6 +296,25 @@ def main():
         raise ValueError("Measurement flyback 3D model missing")
     print("PASS measurement flyback: 15 logical pins, repeated current pads, separate flying leads (DRAFT)")
 
+    # Compact ETD39: physical numbering 1..16 and winding polarity map.
+    s = symbol_block(content, "ETD39_Measurement_5SEC_16P_DRAFT")
+    names = [(int(n), label) for label, n in re.findall(
+        r'\(name\s+"([^"]+)"[^\n]*\n\s*\(number\s+"(\d+)"', s)]
+    if len(names) != 16 or dict(names) != {1:"P_DOT", 2:"P_END", 3:"AUX_DOT", 4:"AUX_END", 5:"S_POS_END", 6:"S_CT", 7:"S_NEG_DOT", 8:"NC", 9:"DC_END", 10:"DC_DOT", 11:"W_END", 12:"W_DOT", 13:"V_END", 14:"V_DOT", 15:"U_END", 16:"U_DOT"}:
+        raise ValueError(f"Compact ETD39 winding map incorrect: {names}")
+    if 'MaxStriX324:ETD39_B66364_Measurement_16P_DRAFT' not in s or '(pin no_connect line' not in s:
+        raise ValueError("Compact ETD39 binding or NC pin missing")
+    p = PRETTY / "ETD39_B66364_Measurement_16P_DRAFT.kicad_mod"
+    t = p.read_text(encoding="utf-8")
+    balanced_sexpr(t, p)
+    pads = [(int(n),float(x),float(y)) for n,x,y in re.findall(
+        r'\(pad\s+"(\d+)"\s+thru_hole\s+(?:circle|rect)\s+\(at\s+([-\d.]+)\s+([-\d.]+)\)', t)]
+    if pads != [(1,-15.24,-17.78),(2,-15.24,-12.7),(3,-15.24,-7.62),(4,-15.24,-2.54),(5,-15.24,2.54),(6,-15.24,7.62),(7,-15.24,12.7),(8,-15.24,17.78),(16,15.24,-17.78),(15,15.24,-12.7),(14,15.24,-7.62),(13,15.24,-2.54),(12,15.24,2.54),(11,15.24,7.62),(10,15.24,12.7),(9,15.24,17.78)] or t.count('(size 2.5 2.5) (drill 1.6)') != 16:
+        raise ValueError(f"Compact ETD39 pad geometry wrong: {pads}")
+    if "ETD39_B66364_Measurement_FlyingLeads_DRAFT.step" not in t or not (ROOT / "MaxStriX324.3dshapes" / "ETD39_B66364_Measurement_FlyingLeads_DRAFT.step").is_file():
+        raise ValueError("Compact ETD39 model missing")
+    print("PASS compact ETD39: 16 unique pins/pads, NC8, TDK pitch/drill, shared STEP (DRAFT)")
+
     print("PASS: Static KiCad library format and pin/pad checks")
 
 if __name__ == "__main__":

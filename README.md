@@ -17,10 +17,13 @@ Public version-controlled KiCad component library: **schematic symbols, PCB foot
 | Nexperia PESD5V0S1BA,115 bidirectional TVS SOD323 | `MaxStriX324:PESD5V0S1BA_115` | `MaxStriX324:PESD5V0S1BA_115_SOD323` | Linked generated STEP; WRL fallback |
 | Nexperia BAV199,215 (1=A1, 2=K2, 3=K1/A2) | `MaxStriX324:BAV199_215` | `MaxStriX324:BAV199_215_SOT23` | Linked 3D WRL; STEP generator |
 | LEM LF1005-S cable exit, shielded 3×0.5 mm², direct PCB soldering | `MaxStriX324:LF1005S_CableExit` | `MaxStriX324:LF1005S_Cable_3x0.5_Shield_THT_Relief` | No 3D (cable) |
+| TDK ETD39 measurement flyback (DRAFT, compact 16-pin bobbin, pin 8 NC) | `MaxStriX324:ETD39_Measurement_5SEC_16P_DRAFT` | `MaxStriX324:ETD39_B66364_Measurement_16P_DRAFT` | Shared approximate ETD39 STEP |
 | TDK ETD39 measurement flyback (DRAFT, four separate insulated flying-lead pairs) | `MaxStriX324:ETD39_Measurement_5SEC_DRAFT` | `MaxStriX324:ETD39_B66364_Measurement_FlyingLeads_DRAFT` | Linked approximate STEP + WRL fallback |
 | RUICHI EC3503, 16-pin THT transformer bobbin | `MaxStriX324:EC3503_Flyback_4CT_16P_DRAFT` (application-specific) | `MaxStriX324:EC3503_16P_THT` | Generated approximate STEP + WRL |
 
 See [MORNSUN B0505S-1WR3 SIP4 pinout, footprints and HV-isolation warning](docs/B0505S_1WR3_SIP4.md).
+
+See [Compact ETD39 measurement transformer, 16-pin winding map and release limitations](docs/ETD39_B66364_Measurement_16P_DRAFT.md).
 
 See [ETD39 measurement transformer winding draft and isolation warnings](docs/ETD39_B66364_Measurement_FlyingLeads_DRAFT.md).
 
