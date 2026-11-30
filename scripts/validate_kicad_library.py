@@ -272,11 +272,11 @@ def main():
         raise ValueError(f"B0505S-1WR3 wrong pitch/location: {bpads}")
     if btxt.count("(size 1.8 1.8) (drill 1.0)") != 4:
         raise ValueError("B0505S-1WR3 missing four PTH 1 mm drill pads")
-    if "B0505S_1WR3_SIP4.wrl" not in btxt:
+    if "B0505S_1WR3_SIP4.step" not in btxt:
         raise ValueError("B0505S-1WR3 missing 3D model link")
-    bm=ROOT / "MaxStriX324.3dshapes" / "B0505S_1WR3_SIP4.wrl"
-    if not bm.is_file() or not bm.read_text(encoding="utf-8").startswith("#VRML V2.0 utf8"):
-        raise ValueError("B0505S-1WR3 WRL model missing")
+    bm=ROOT / "MaxStriX324.3dshapes" / "B0505S_1WR3_SIP4.step"
+    if not bm.is_file() or bm.stat().st_size < 1000:
+        raise ValueError("B0505S-1WR3 STEP model missing")
     print("PASS B0505S-1WR3: 4 SIP pins, 2.54 mm pitch, THT drill, linked WRL")
 
     print("PASS: Static KiCad library format and pin/pad checks")
