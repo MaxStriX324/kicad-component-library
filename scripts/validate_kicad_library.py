@@ -279,6 +279,23 @@ def main():
         raise ValueError("B0505S-1WR3 STEP model missing")
     print("PASS B0505S-1WR3: 4 SIP pins, 2.54 mm pitch, THT drill, linked WRL")
 
+    # Measurement flyback custom assembly: 15 logical pins, intentional repeated power pads.
+    name = "ETD39_Measurement_5SEC_DRAFT"
+    s = symbol_block(content, name)
+    pins = sorted(int(n) for n in re.findall(r'\(number\s+"(\d+)"', s))
+    if pins != list(range(1, 16)) or "MaxStriX324:ETD39_B66364_Measurement_FlyingLeads_DRAFT" not in s:
+        raise ValueError("Measurement flyback schematic pin map or footprint binding is wrong")
+    p = PRETTY / "ETD39_B66364_Measurement_FlyingLeads_DRAFT.kicad_mod"
+    t = p.read_text(encoding="utf-8")
+    balanced_sexpr(t, p)
+    actual = [(int(n),float(x),float(y)) for n,x,y in re.findall(r'\(pad\s+"(\d+)"\s+thru_hole\s+(?:circle|rect)\s+\(at\s+([-\d.]+)\s+([-\d.]+)\)', t)]
+    expected = [(1,-15.24,-17.78),(1,-15.24,-12.7),(2,-15.24,-7.62),(2,-15.24,-2.54),(3,-15.24,2.54),(4,-15.24,7.62),(5,15.24,-17.78),(5,15.24,-12.7),(6,15.24,-7.62),(6,15.24,-2.54),(7,15.24,2.54),(7,15.24,7.62),(8,-36,-25),(9,-36,-19.92),(10,36,-25),(11,36,-19.92),(12,-36,19.92),(13,-36,25),(14,36,19.92),(15,36,25)]
+    if actual != expected or t.count("np_thru_hole") != 4:
+        raise ValueError(f"Measurement flyback pad coordinates differ: {actual}")
+    if "ETD39_B66364_Measurement_FlyingLeads_DRAFT.wrl" not in t or not (ROOT / "MaxStriX324.3dshapes" / "ETD39_B66364_Measurement_FlyingLeads_DRAFT.wrl").is_file():
+        raise ValueError("Measurement flyback 3D model missing")
+    print("PASS measurement flyback: 15 logical pins, repeated current pads, separate flying leads (DRAFT)")
+
     print("PASS: Static KiCad library format and pin/pad checks")
 
 if __name__ == "__main__":
