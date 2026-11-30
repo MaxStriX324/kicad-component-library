@@ -19,9 +19,12 @@ Public version-controlled KiCad component library: **schematic symbols, PCB foot
 | LEM LF1005-S cable exit, shielded 3×0.5 mm², direct PCB soldering | `MaxStriX324:LF1005S_CableExit` | `MaxStriX324:LF1005S_Cable_3x0.5_Shield_THT_Relief` | No 3D (cable) |
 | TDK ETD39 measurement flyback (DRAFT, compact 16-pin bobbin, pin 8 NC) | `MaxStriX324:ETD39_Measurement_5SEC_16P_DRAFT` | `MaxStriX324:ETD39_B66364_Measurement_16P_DRAFT` | Shared approximate ETD39 STEP |
 | TDK ETD39 measurement flyback (DRAFT, four separate insulated flying-lead pairs) | `MaxStriX324:ETD39_Measurement_5SEC_DRAFT` | `MaxStriX324:ETD39_B66364_Measurement_FlyingLeads_DRAFT` | Linked approximate STEP + WRL fallback |
+| EC3503 measurement flyback (DRAFT, unified driver phase convention) | `MaxStriX324:EC3503_Measurement_5SEC_16P_DRAFT` | `MaxStriX324:EC3503_Measurement_16P_DRAFT` | Shared driver STEP |
 | RUICHI EC3503, 16-pin THT transformer bobbin | `MaxStriX324:EC3503_Flyback_4CT_16P_DRAFT` (application-specific) | `MaxStriX324:EC3503_16P_THT` | Generated approximate STEP + WRL |
 
 See [MORNSUN B0505S-1WR3 SIP4 pinout, footprints and HV-isolation warning](docs/B0505S_1WR3_SIP4.md).
+
+See [EC3503 measurement transformer, unified flyback convention and migration](docs/EC3503_Measurement_16P_DRAFT.md).
 
 See [Compact ETD39 measurement transformer, 16-pin winding map and release limitations](docs/ETD39_B66364_Measurement_16P_DRAFT.md).
 

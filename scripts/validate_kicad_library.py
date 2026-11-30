@@ -315,6 +315,34 @@ def main():
         raise ValueError("Compact ETD39 model missing")
     print("PASS compact ETD39: 16 unique pins/pads, NC8, TDK pitch/drill, shared STEP (DRAFT)")
 
+    # EC3503 measurement: same pad geometry as driver, consistent flyback winding dots.
+    s = symbol_block(content, "EC3503_Measurement_5SEC_16P_DRAFT")
+    names = [(int(n), label) for label, n in re.findall(
+        r'\(name\s+"([^"]+)"[^\n]*\n\s*\(number\s+"(\d+)"', s)]
+    if len(names) != 16 or dict(names) != {1:"P_START", 2:"P_END", 3:"AUX_END", 4:"AUX_START", 5:"SENS_END", 6:"SENS_CT", 7:"SENS_START", 8:"NC", 9:"U_END", 10:"U_START", 11:"V_END", 12:"V_START", 13:"W_END", 14:"W_START", 15:"DC_END", 16:"DC_START"}:
+        raise ValueError(f"Unified measurement symbol pin map incorrect: {names}")
+    if "MaxStriX324:EC3503_Measurement_16P_DRAFT" not in s or "(pin no_connect line" not in s:
+        raise ValueError("Unified measurement symbol binding/NC missing")
+    expected_symbol_dots = {(-6.19,25.4),(-6.19,-15.24),(6.19,25.4),(6.19,10.16),(6.19,-5.08),(6.19,-20.32),(6.19,-35.56)}
+    symbol_dots = {(float(x),float(y)) for x,y in re.findall(r'\(circle \(center ([-\d.]+) ([-\d.]+)\)', s)}
+    if symbol_dots != expected_symbol_dots:
+        raise ValueError(f"Unified measurement symbol dot locations incorrect: {symbol_dots}")
+    p = PRETTY / "EC3503_Measurement_16P_DRAFT.kicad_mod"
+    t = p.read_text(encoding="utf-8")
+    balanced_sexpr(t, p)
+    driver = (PRETTY / "EC3503_16P_THT.kicad_mod").read_text(encoding="utf-8")
+    if [l.strip() for l in t.splitlines() if l.strip().startswith('(pad ')] != [l.strip() for l in driver.splitlines() if l.strip().startswith('(pad ')]:
+        raise ValueError("Unified measurement pad geometry diverged from EC3503 driver")
+    labels = [(int(n), name) for n,name in re.findall(r'\(fp_text user "(\d+): ([^"]+)"', t)]
+    if len(labels) != 16 or dict(labels) != dict(names):
+        raise ValueError("Unified measurement pad labels differ from symbol")
+    pad_dots = {(float(x),float(y)) for x,y in re.findall(r'\(fp_circle \(center ([-\d.]+) ([-\d.]+)\).*?\(fill solid\)', t)}
+    if pad_dots != {(-20.3,-17.5),(-20.3,-2.5),(-20.3,12.5),(20.3,12.5),(20.3,2.5),(20.3,-7.5),(20.3,-17.5)}:
+        raise ValueError(f"Unified measurement footprint dot positions wrong: {pad_dots}")
+    if "EC3503_16P_THT.step" not in t or not (ROOT / "MaxStriX324.3dshapes" / "EC3503_16P_THT.step").is_file():
+        raise ValueError("Unified measurement STEP link missing")
+    print("PASS EC3503 measurement: identical driver pad geometry, matching START dots and pin names (DRAFT)")
+
     print("PASS: Static KiCad library format and pin/pad checks")
 
 if __name__ == "__main__":
