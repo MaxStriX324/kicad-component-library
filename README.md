@@ -2,6 +2,10 @@
 
 Public version-controlled KiCad component library: **schematic symbols, PCB footprints, and 3D models**.
 
+**Project page:** [KiCad Component Library](https://maxstrix324.github.io/project/kicad-component-library/) · [Lab automation tools](https://maxstrix324.github.io/project/lab-automation/).
+
+> **Maturity:** the library includes preliminary footprints, draft transformer symbols and approximate generated 3D models. Check the component documentation and actual pinout, dimensions, fit and electrical clearances before fabrication. See [Hardware verification and safety](#hardware-verification-and-safety).
+
 ## Components
 
 | Part | Symbol | Footprint | 3D |
